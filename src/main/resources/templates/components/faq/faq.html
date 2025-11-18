@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!-- 常见问题组件 - 直接访问 model 中的 faqs -->
+    <section th:fragment="faq" id="faq" class="py-20 bg-gray-50 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-green-500 font-semibold text-sm">常见问题</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">如果您有任何问题，请随时联系我们</h2>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm p-8">
+                <div class="space-y-4" id="faq-list">
+                    <!-- 如果没有数据，显示提示 -->
+                    <div th:if="${faqs == null or faqs.isEmpty()}" class="text-center text-gray-500 py-8">
+                        <p>暂无常见问题</p>
+                    </div>
+                    <!-- 循环渲染 FAQ 列表 -->
+                    <div th:if="${faqs != null and !faqs.isEmpty()}" 
+                         th:each="faq, iterStat : ${faqs}" 
+                         th:class="'faq-item ' + (${iterStat.last} ? 'pb-4' : 'border-b border-gray-200 pb-4')"
+                         class="faq-item">
+                        <button type="button" class="w-full flex justify-between items-center text-left faq-question" 
+                                th:data-faq-id="${faq.id}">
+                            <span class="font-medium text-gray-900" th:text="${faq.question}">问题</span>
+                            <i class="fas fa-chevron-down text-gray-400 faq-icon"></i>
+                        </button>
+                        <div class="faq-answer faq-answer-hidden mt-3 text-gray-600 leading-relaxed" th:utext="${faq.answer}">
+                            答案
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

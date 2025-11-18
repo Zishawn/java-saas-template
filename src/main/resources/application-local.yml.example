@@ -1,0 +1,43 @@
+# 本地开发环境配置示例
+# 复制此文件为 application-local.yml 并填写真实值
+# application-local.yml 已在 .gitignore 中，不会被提交到 Git
+
+
+  
+  # JPA 配置（可选）
+  # 如果需要使用本地数据库，取消注释并配置
+  # jpa:
+  #   hibernate:
+  #     ddl-auto: update  # 自动更新表结构
+  #   show-sql: true
+  # 
+  # datasource:
+  #   url: jdbc:h2:mem:devdb
+  #   driver-class-name: org.h2.Driver
+  #   username: sa
+  #   password:
+
+# Supabase 配置
+supabase:
+  url: xxxx此处请配置你的信息
+  anon-key: xxxx此处请配置你的信息
+  service-key: xxxx此处请配置你的信息
+  storage-url:  xxxx此处请配置你的信息 # 通常是 {url}/storage/v1
+
+# Stripe 配置
+stripe:
+  api-key: xxxx此处请配置你的信息
+  publishable-key: xxxx此处请配置你的信息
+  webhook-secret: xxxx此处请配置你的信息
+
+# Resend 配置
+resend:
+  api-key: xxxx此处请配置你的信息
+  from-email: xxxx此处请配置你的信息
+
+# 应用配置
+app:
+  base-url: http://localhost:16888
+  security:
+    csrf-enabled: false  # 本地开发环境可以禁用 CSRF 以便测试
+

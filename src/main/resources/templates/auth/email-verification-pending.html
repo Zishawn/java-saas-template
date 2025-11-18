@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>等待邮箱验证</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <div class="mb-4">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <h3>请验证您的邮箱</h3>
+                        <p class="text-muted mb-4">
+                            我们已向 <strong th:text="${email}">your@email.com</strong> 发送了验证邮件。
+                        </p>
+                        <div class="alert alert-info">
+                            <h5>下一步：</h5>
+                            <ol class="text-start">
+                                <li>查收您的邮箱（包括垃圾邮件文件夹）</li>
+                                <li>点击邮件中的 "Confirm your mail" 链接</li>
+                                <li>验证成功后即可登录</li>
+                            </ol>
+                        </div>
+                        <div th:if="${error}" class="alert alert-warning" role="alert" th:text="${error}"></div>
+                        <div th:if="${info}" class="alert alert-info" role="alert" th:text="${info}"></div>
+                        
+                        <div class="mt-4">
+                            <a th:href="@{/login}" class="btn btn-primary">返回登录</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

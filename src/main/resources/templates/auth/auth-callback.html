@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>邮箱验证</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <div class="mb-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">加载中...</span>
+                            </div>
+                        </div>
+                        <h4 id="loading-title">正在处理...</h4>
+                        <p class="text-muted" id="loading-message">请稍候，我们正在处理您的请求。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 从 URL fragment (#) 中提取参数
+        function getHashParams() {
+            const hash = window.location.hash.substring(1);
+            const params = {};
+            hash.split('&').forEach(param => {
+                const [key, value] = param.split('=');
+                if (key && value) {
+                    params[decodeURIComponent(key)] = decodeURIComponent(value);
+                }
+            });
+            return params;
+        }
+
+        // 处理认证回调（邮箱验证或 OAuth 登录）
+        function handleCallback() {
+            const params = getHashParams();
+            
+            // 从 URL query 参数或 hash 参数中获取 provider
+            const urlParams = new URLSearchParams(window.location.search);
+            const providerFromQuery = urlParams.get('provider');
+            const provider = params.provider || providerFromQuery || null;
+            
+            // 根据 provider 参数显示不同的加载文本
+            if (provider) {
+                const providerName = provider === 'google' ? 'Google' : provider;
+                document.getElementById('loading-title').textContent = '正在登录...';
+                document.getElementById('loading-message').textContent = `请稍候，我们正在处理您的 ${providerName} 登录请求。`;
+            } else {
+                document.getElementById('loading-title').textContent = '正在验证邮箱...';
+                document.getElementById('loading-message').textContent = '请稍候，我们正在处理您的邮箱验证请求。';
+            }
+            
+            if (params.error) {
+                // 有错误，重定向到登录页
+                window.location.href = '/login?error=' + encodeURIComponent(params.error_description || params.error);
+                return;
+            }
+            
+            if (params.access_token) {
+                // 有 access_token，提交到服务器处理
+                const form = document.createElement('form');
+                form.method = 'GET';
+                form.action = '/auth/callback';
+                
+                // 添加所有 hash 参数
+                Object.keys(params).forEach(key => {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = key;
+                    input.value = params[key];
+                    form.appendChild(input);
+                });
+                
+                // 如果 URL query 中有 provider 参数，也要添加
+                if (providerFromQuery && !params.provider) {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = 'provider';
+                    input.value = providerFromQuery;
+                    form.appendChild(input);
+                }
+                
+                document.body.appendChild(form);
+                form.submit();
+            } else {
+                // 没有 access_token，可能是错误
+                const errorMsg = params.provider 
+                    ? `${params.provider} 登录失败：缺少访问令牌`
+                    : '邮箱验证失败：缺少访问令牌';
+                window.location.href = '/login?error=' + encodeURIComponent(errorMsg);
+            }
+        }
+
+        // 页面加载后立即处理
+        window.addEventListener('load', handleCallback);
+        
+        // 如果 hash 变化也处理（某些情况下）
+        window.addEventListener('hashchange', handleCallback);
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "name": "张三",
+    "title": "软件工程师",
+    "content": "Java SaaS Template 非常出色且实用，无需费心，一个真正的金矿。",
+    "avatar": null
+  },
+  {
+    "id": 2,
+    "name": "李四",
+    "title": "高级软件工程师",
+    "content": "Java SaaS Template 正在重新定义 SaaS 开发标准，这些组件为那些喜欢快速开发但可能缺乏时间的人提供了简单且高效的方式。",
+    "avatar": null
+  },
+  {
+    "id": 3,
+    "name": "王五",
+    "title": "全栈开发工程师",
+    "content": "我绝对喜欢 Java SaaS Template！这些组件设计精美且易于使用，使创建一个出色的 SaaS 应用变得轻而易举。",
+    "avatar": null
+  }
+]
+

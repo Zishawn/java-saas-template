@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">控制台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}">Java SaaS Template</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" th:href="@{/}">主页</a>
+                <a class="nav-link active" th:href="@{/dashboard}">控制台</a>
+                <a class="nav-link" th:href="@{/checkout}">支付</a>
+                <a class="nav-link" th:href="@{/test/upload}">文件上传测试</a>
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-link nav-link text-white border-0 bg-transparent">登出</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row mb-4">
+            <div class="col">
+                <h1>欢迎来到控制台</h1>
+                <p class="text-muted" th:if="${user}">
+                    欢迎，<span th:text="${user.name}">用户</span>！
+                    <span th:if="${user.email}" class="text-muted">(<span th:text="${user.email}"></span>)</span>
+                </p>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">支付管理</h5>
+                        <p class="card-text">管理您的支付和订阅</p>
+                        <a href="/checkout" class="btn btn-primary">前往支付</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">账户设置</h5>
+                        <p class="card-text">管理您的账户信息</p>
+                        <a href="#" class="btn btn-secondary">设置</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">帮助中心</h5>
+                        <p class="card-text">获取帮助和支持</p>
+                        <a href="#" class="btn btn-info">帮助</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

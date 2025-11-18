@@ -1,0 +1,28 @@
+# 生产环境配置
+spring:
+  thymeleaf:
+    cache: true
+  jpa:
+    show-sql: false  # 生产环境不显示 SQL
+    hibernate:
+      ddl-auto: none  # 不自动创建表
+
+# 安全配置
+app:
+  security:
+    csrf-enabled: true  # 生产环境必须启用 CSRF 保护
+
+# 服务器配置
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true  # 生产环境必须启用（需要 HTTPS）
+        same-site: strict  # 更严格的 CSRF 保护
+
+logging:
+  level:
+    root: WARN
+    com.saas: INFO
+    org.hibernate: WARN
+

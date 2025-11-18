@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Head 组件 - 包含所有页面共用的 head 内容 -->
+    <th:block th:fragment="head">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title th:text="${pageTitle != null ? pageTitle : 'Java SaaS Template'}">Java SaaS Template</title>
+        <!-- Favicon -->
+        <link rel="icon" type="image/x-icon" th:href="@{/favicon.ico}">
+        <!-- 主题初始化脚本（内联，避免闪烁） -->
+        <script>
+            (function() {
+                const THEME_STORAGE_KEY = 'theme-mode';
+                const ThemeMode = { LIGHT: 'light', DARK: 'dark', AUTO: 'auto' };
+                
+                function getInitialTheme() {
+                    const saved = localStorage.getItem(THEME_STORAGE_KEY) || ThemeMode.AUTO;
+                    if (saved === ThemeMode.AUTO) {
+                        return window.matchMedia('(prefers-color-scheme: dark)').matches ? ThemeMode.DARK : ThemeMode.LIGHT;
+                    }
+                    return saved;
+                }
+                
+                const theme = getInitialTheme();
+                document.documentElement.classList.add(theme);
+            })();
+        </script>
+        <!-- Tailwind CSS CDN (开发环境使用，生产环境应使用构建版本) -->
+        <!-- 注意：这是开发环境的临时方案，生产环境应使用 PostCSS 或 Tailwind CLI 构建 -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+            body { font-family: 'Inter', sans-serif; }
+            .gradient-text { background: linear-gradient(135deg, #10b981 0%, #059669 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+            /* FAQ 答案显示/隐藏样式 */
+            .faq-answer-hidden { display: none !important; }
+            .faq-answer-visible { display: block !important; }
+            
+            /* 暗色模式样式 */
+            .dark {
+                color-scheme: dark;
+            }
+            
+            .dark body {
+                background-color: #111827;
+                color: #f9fafb;
+            }
+            
+            .dark nav {
+                background-color: rgba(17, 24, 39, 0.8) !important;
+                border-color: #374151 !important;
+            }
+            
+            .dark .text-gray-900 {
+                color: #f9fafb !important;
+            }
+            
+            .dark .text-gray-700 {
+                color: #d1d5db !important;
+            }
+            
+            .dark .text-gray-600 {
+                color: #9ca3af !important;
+            }
+            
+            .dark .bg-white {
+                background-color: #1f2937 !important;
+            }
+            
+            .dark .bg-gray-50 {
+                background-color: #111827 !important;
+            }
+            
+            .dark .border-gray-200 {
+                border-color: #374151 !important;
+            }
+            
+            .dark .border-gray-100 {
+                border-color: #374151 !important;
+            }
+            
+            .dark .shadow-sm {
+                box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3) !important;
+            }
+            
+            .dark section {
+                background-color: #111827;
+            }
+            
+            .dark .bg-white\/80 {
+                background-color: rgba(31, 41, 55, 0.8) !important;
+            }
+        </style>
+    </th:block>
+</head>
+</html>
+

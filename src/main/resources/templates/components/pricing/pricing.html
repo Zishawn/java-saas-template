@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!-- 价格方案组件 -->
+    <section th:fragment="pricing" id="pricing" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-green-500 font-semibold text-sm">价格</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">选择最适合您的付费计划</h2>
+                <div class="flex items-center justify-center space-x-4 mt-6">
+                    <button id="monthly-btn" class="pricing-toggle-btn px-6 py-2 bg-green-500 text-white rounded-lg font-medium transition">月付</button>
+                    <button id="yearly-btn" class="pricing-toggle-btn px-6 py-2 text-gray-600 hover:text-gray-900 rounded-lg font-medium transition">年付</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- 免费版 -->
+                <div class="bg-white border-2 border-gray-200 rounded-xl p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">免费版</h3>
+                    <div class="text-4xl font-bold text-gray-900 mb-2">$0</div>
+                    <p class="text-gray-600 mb-6">适用于个人使用的基本功能</p>
+                    <a th:href="@{/register}" class="block w-full text-center border-2 border-gray-300 text-gray-700 py-3 rounded-lg font-medium hover:border-gray-400 transition mb-6">
+                        开始免费使用
+                    </a>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            最多3个项目
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            1GB存储空间
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            基础分析功能
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            社区支持
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times mr-3"></i>
+                            不支持自定义域名
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 专业版 -->
+                <div class="bg-white border-2 border-green-500 rounded-xl p-8 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-green-500 text-white px-4 py-1 rounded-full text-sm font-medium">热门</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">专业版</h3>
+                    <div class="text-4xl font-bold text-gray-900 mb-2">
+                        <span class="pricing-price-monthly">$9.9 <span class="text-lg text-gray-600">/月</span></span>
+                        <span class="pricing-price-yearly hidden">$99 <span class="text-lg text-gray-600">/年</span></span>
+                    </div>
+                    <p class="text-gray-600 mb-6">专业人士的高级功能</p>
+                    <a th:href="@{/register}" class="block w-full text-center bg-green-500 text-white py-3 rounded-lg font-medium hover:bg-green-600 transition mb-6">
+                        开始免费试用
+                    </a>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            无限项目
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            10GB存储空间
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            高级分析功能
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            优先支持
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            自定义域名
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 终身版 -->
+                <div class="bg-white border-2 border-gray-200 rounded-xl p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">终身版</h3>
+                    <div class="text-4xl font-bold text-gray-900 mb-2">
+                        <span class="pricing-price-monthly">$199</span>
+                        <span class="pricing-price-yearly hidden">$199</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">一次性付款获得所有高级功能</p>
+                    <a th:href="@{/register}" class="block w-full text-center bg-green-500 text-white py-3 rounded-lg font-medium hover:bg-green-600 transition mb-6">
+                        开始免费试用
+                    </a>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            所有专业版功能
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            100GB存储空间
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            专属支持
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            企业级安全
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            高级集成
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
+

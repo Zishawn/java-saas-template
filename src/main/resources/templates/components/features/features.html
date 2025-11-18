@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!-- 功能特性组件 -->
+    <section th:fragment="features" id="features" class="py-20 bg-gray-50 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-green-500 font-semibold text-sm">功能</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">请在这里介绍您的 SaaS 产品的特色功能</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 功能卡片 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-alt text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">安全认证</h3>
+                    <p class="text-gray-600">集成 Supabase 认证系统，支持邮箱登录、OAuth 登录（Google、Facebook 等），提供完整的用户管理功能。</p>
+                </div>
+                
+                <!-- 功能卡片 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-credit-card text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">全球支付</h3>
+                    <p class="text-gray-600">集成 Stripe 支付系统，支持订阅和一次性支付，支持多种货币，安全可靠。</p>
+                </div>
+                
+                <!-- 功能卡片 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-database text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">数据库集成</h3>
+                    <p class="text-gray-600">使用 Supabase 作为后端数据库，提供 RESTful API，支持实时数据同步和文件存储。</p>
+                </div>
+                
+                <!-- 功能卡片 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-envelope text-yellow-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">邮件服务</h3>
+                    <p class="text-gray-600">集成 Resend 邮件服务，发送交易通知、欢迎邮件、密码重置等各类邮件。</p>
+                </div>
+                
+                <!-- 功能卡片 5 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-mobile-alt text-red-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">响应式设计</h3>
+                    <p class="text-gray-600">使用 Thymeleaf 和 Tailwind CSS，提供完全响应式的用户界面，适配所有设备。</p>
+                </div>
+                
+                <!-- 功能卡片 6 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-lg transition">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-code text-indigo-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">开箱即用</h3>
+                    <p class="text-gray-600">基于 Spring Boot，包含完整的认证、支付、邮件等功能，快速启动您的 SaaS 项目。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
+

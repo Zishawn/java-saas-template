@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!-- Hero 区域组件 -->
+    <section th:fragment="hero" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="mb-6">
+                <span class="inline-block px-4 py-2 bg-green-50 text-green-600 rounded-full text-sm font-medium mb-8">
+                    介绍 Java SaaS 模板 →
+                </span>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                使用 Java SaaS Template<br>
+                <span class="gradient-text">轻松构建您的 SaaS 产品</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+                Java SaaS Template 是构建 SaaS 应用的最佳模板，内置身份验证、全球支付、邮件服务、数据库集成、SEO、丰富组件等。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a th:href="@{/register}" class="bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition shadow-lg hover:shadow-xl">
+                    开始使用
+                </a>
+                <a href="#features" class="bg-white border-2 border-gray-300 hover:border-gray-400 text-gray-700 px-8 py-4 rounded-lg font-semibold text-lg transition">
+                    查看演示
+                </a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
+

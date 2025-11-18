@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="zh-CN">
+<head th:replace="~{components/common/head :: head}">
+</head>
+<body class="bg-white dark:bg-gray-900">
+    <!-- 导航栏 -->
+    <div th:replace="~{components/navbar/navbar :: navbar}"></div>
+
+    <!-- Hero 区域 -->
+    <div th:replace="~{components/hero/hero :: hero}"></div>
+
+    <!-- 合作伙伴 -->
+    <div th:replace="~{components/partners/partners :: partners}"></div>
+
+    <!-- 统计数据 -->
+    <div th:replace="~{components/stats/stats :: stats}"></div>
+
+    <!-- 功能特性 -->
+    <div th:replace="~{components/features/features :: features}"></div>
+
+    <!-- 价格方案 -->
+    <div th:replace="~{components/pricing/pricing :: pricing}"></div>
+
+    <!-- 常见问题 - fragment 可以直接访问 model 变量 -->
+    <div th:replace="~{components/faq/faq :: faq}"></div>
+
+    <!-- 客户评价 -->
+    <div th:replace="~{components/testimonials/testimonials :: testimonials}"></div>
+
+    <!-- 邮件订阅 -->
+    <div th:replace="~{components/newsletter/newsletter :: newsletter}"></div>
+
+    <!-- 页脚 -->
+    <div th:replace="~{components/common/footer :: footer}"></div>
+
+    <!-- 脚本 -->
+    <div th:replace="~{components/common/scripts :: scripts}"></div>
+</body>
+</html>

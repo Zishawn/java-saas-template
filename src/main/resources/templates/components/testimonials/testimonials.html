@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!-- 客户评价组件 - 直接访问 model 中的 testimonials -->
+    <section th:fragment="testimonials" id="testimonials" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-green-500 font-semibold text-sm">客户评价</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">我们的客户对我们的评价</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 如果没有数据，显示提示 -->
+                <div th:if="${testimonials == null or testimonials.isEmpty()}" class="col-span-3 text-center text-gray-500 py-8">
+                    <p>暂无客户评价</p>
+                </div>
+                <!-- 循环渲染客户评价列表 -->
+                <div th:if="${testimonials != null and !testimonials.isEmpty()}" 
+                     th:each="testimonial : ${testimonials}" 
+                     class="bg-white p-6 rounded-xl shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <!-- 头像：如果有 avatar URL 则显示，否则显示占位符 -->
+                        <div th:if="${testimonial.avatar != null and !testimonial.avatar.isEmpty()}" 
+                             class="w-12 h-12 rounded-full mr-4 overflow-hidden">
+                            <img th:src="${testimonial.avatar}" th:alt="${testimonial.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div th:unless="${testimonial.avatar != null and !testimonial.avatar.isEmpty()}" 
+                             class="w-12 h-12 bg-gray-300 rounded-full mr-4"></div>
+                        <div>
+                            <div class="font-semibold text-gray-900" th:text="${testimonial.name}">客户姓名</div>
+                            <div class="text-sm text-gray-600" th:text="${testimonial.title}">客户职位</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600" th:text="${testimonial.content}">评价内容</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
+

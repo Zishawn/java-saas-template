@@ -1,0 +1,21 @@
+# 开发环境配置
+spring:
+  thymeleaf:
+    cache: false
+  jpa:
+    show-sql: true  # 开发环境显示 SQL
+    properties:
+      hibernate:
+        format_sql: true
+
+# 安全配置
+app:
+  security:
+    csrf-enabled: false  # 开发环境可以禁用 CSRF 以便测试
+
+logging:
+  level:
+    com.saas: DEBUG
+    org.hibernate.SQL: DEBUG  # 显示 SQL 语句
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE  # 显示 SQL 参数
+

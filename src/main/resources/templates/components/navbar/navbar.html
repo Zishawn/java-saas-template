@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!-- 导航栏组件 -->
+    <nav th:fragment="navbar" class="fixed top-0 left-0 right-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-50 border-b border-gray-100 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a th:href="@{/}" class="flex items-center space-x-2 hover:opacity-80 transition">
+                    <div class="w-8 h-8 bg-gray-900 dark:bg-gray-700 rounded flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">Java</span>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900 dark:text-white">Java SaaS Template</span>
+                </a>
+                
+                <!-- 导航链接 -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition">功能</a>
+                    <a href="#pricing" class="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition">价格</a>
+                    <a href="#faq" class="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition">常见问题</a>
+                    <a href="#testimonials" class="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition">客户评价</a>
+                    <a th:href="@{/test/upload}" class="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition">
+                        <i class="fas fa-upload mr-1"></i>文件上传测试
+                    </a>
+                </div>
+                
+                <!-- 右侧按钮 -->
+                <div class="flex items-center space-x-4">
+                    <!-- 移动端显示文件上传测试链接 -->
+                    <a th:href="@{/test/upload}" class="md:hidden text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white px-3 py-2 transition">
+                        <i class="fas fa-upload"></i>
+                    </a>
+                    <!-- 未登录状态 -->
+                    <div th:if="${user == null}" class="flex items-center space-x-4">
+                        <a th:href="@{/login}" class="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white px-4 py-2 transition">登录</a>
+                        <a th:href="@{/register}" class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-medium transition">注册</a>
+                    </div>
+                    <!-- 已登录状态 -->
+                    <div th:if="${user != null}" class="flex items-center space-x-4">
+                        <a th:href="@{/dashboard}" class="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white px-4 py-2 transition">控制台</a>
+                        <form th:action="@{/logout}" method="post" class="inline">
+                            <button type="submit" class="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white px-4 py-2 transition">登出</button>
+                        </form>
+                    </div>
+                    <!-- 主题切换下拉菜单 -->
+                    <div class="relative">
+                        <button id="theme-toggle-btn" class="p-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" title="切换主题">
+                            <i id="theme-icon" class="fas fa-sun"></i>
+                        </button>
+                        <!-- 下拉菜单 -->
+                        <div id="theme-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 z-50">
+                            <button class="theme-option w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition flex items-center space-x-3" data-theme="light">
+                                <i class="fas fa-sun text-yellow-500"></i>
+                                <span class="text-gray-700 dark:text-gray-300">浅色模式</span>
+                            </button>
+                            <button class="theme-option w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition flex items-center space-x-3" data-theme="dark">
+                                <i class="fas fa-moon text-blue-500"></i>
+                                <span class="text-gray-700 dark:text-gray-300">深色模式</span>
+                            </button>
+                            <button class="theme-option w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition flex items-center space-x-3" data-theme="auto">
+                                <i class="fas fa-desktop text-gray-500"></i>
+                                <span class="text-gray-700 dark:text-gray-300">跟随系统</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</body>
+</html>
+

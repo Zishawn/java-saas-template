@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!-- 邮件订阅组件 -->
+    <section th:fragment="newsletter" class="py-20 bg-gray-50 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center">
+            <span class="text-green-500 font-semibold text-sm">邮件列表</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">加入我们的社区</h2>
+            <p class="text-gray-600 mb-8">订阅邮件列表，及时获取最新消息和更新</p>
+            <form class="flex flex-col sm:flex-row gap-4">
+                <input type="email" placeholder="邮箱" class="flex-1 px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-green-500">
+                <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-lg font-semibold transition">
+                    <i class="fas fa-paper-plane mr-2"></i>订阅
+                </button>
+            </form>
+        </div>
+    </section>
+</body>
+</html>
+

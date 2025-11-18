@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!-- 脚本组件 - 引用所有功能的 JavaScript 文件 -->
+    <th:block th:fragment="scripts">
+        <!-- 主题切换功能（需要最先加载，避免闪烁） -->
+        <script th:src="@{/js/theme.js}"></script>
+        <!-- 公共功能 -->
+        <script th:src="@{/js/common.js}"></script>
+        <!-- 导航栏功能 -->
+        <script th:src="@{/js/navbar.js}"></script>
+        <!-- FAQ 功能 -->
+        <script th:src="@{/js/faq.js}"></script>
+        <!-- 价格方案功能 -->
+        <script th:src="@{/js/pricing.js}"></script>
+    </th:block>
+</body>
+</html>
+

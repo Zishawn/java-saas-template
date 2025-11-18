@@ -1,0 +1,18 @@
+# 代码所有者
+# 所有 PR 都需要这些维护者的审查
+
+# 全局所有者
+* @your-username
+
+# 配置文件
+/.github/ @your-username
+/pom.xml @your-username
+
+# 安全相关
+/src/main/java/com/saas/config/SecurityConfig.java @your-username
+/src/main/java/com/saas/config/SupabaseAuthFilter.java @your-username
+/src/main/java/com/saas/service/auth/ @your-username
+
+# 敏感配置
+/src/main/resources/application*.yml @your-username
+
