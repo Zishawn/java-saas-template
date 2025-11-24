@@ -24,7 +24,7 @@
         <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <stripe.version>30.2.0</stripe.version>
+        <stripe.version>31.0.0</stripe.version>
     </properties>
 
     <dependencies>
